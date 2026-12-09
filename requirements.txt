@@ -1,0 +1,8 @@
+psycopg2-binary>=2.9.9
+pg8000>=1.31.2
+python-dotenv>=1.0.1
+pandas>=2.2.0
+snowflake-connector-python>=3.12.0
+dbt-snowflake>=1.8.0
+apache-airflow>=2.9.0
+databricks-cli>=0.18.0

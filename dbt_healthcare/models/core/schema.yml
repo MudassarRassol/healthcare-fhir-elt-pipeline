@@ -27,3 +27,16 @@ models:
           - relationships:
               to: ref('dim_patient')
               field: patient_id
+
+  - name: fact_condition
+    columns:
+      - name: condition_id
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id
