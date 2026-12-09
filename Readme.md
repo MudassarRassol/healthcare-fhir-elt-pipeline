@@ -94,9 +94,7 @@ psql "\$NEON_DATABASE_URL" -f sql/postgres_setup.sql python ingestion/load_fhir.
 Bash  
 cd dbt_healthcare dbt debug dbt run dbt test  
 ##    
-##    
-##    
-##    
+   
 ## **Sample Analytical Queries (HEALTHCARE_DWH.CORE)**  
 SQL  
 \-- Encounters & Average Visit Duration by Age Group and Gender SELECT     p.age_group,     p.gender,     COUNT(f.encounter_id) AS total_encounters,     ROUND(AVG(f.duration_minutes), 1) AS avg_visit_minutes,     SUM(CASE WHEN f.is_ongoing THEN 1 ELSE 0 END) AS ongoing_encounters FROM HEALTHCARE_DWH.CORE.FACT_ENCOUNTER f JOIN HEALTHCARE_DWH.CORE.DIM_PATIENT p     ON f.patient_id = p.patient_id GROUP BY p.age_group, p.gender ORDER BY total_encounters DESC;  
