@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_patient
+    columns:
+      - name: patient_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_condition
+    columns:
+      - name: condition_code
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_encounter
+    columns:
+      - name: encounter_id
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_patient')
+              field: patient_id

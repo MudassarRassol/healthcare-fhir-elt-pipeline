@@ -1,0 +1,10 @@
+.env
+venv/
+.vscode/
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+dbt_healthcare/target/
+dbt_healthcare/logs/
+dbt_healthcare/dbt_packages/

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: healthcare_staging
+    database: HEALTHCARE_DWH
+    schema: STAGING
+    tables:
+      - name: SILVER_PATIENT
+      - name: SILVER_ENCOUNTER
+      - name: SILVER_CONDITION
